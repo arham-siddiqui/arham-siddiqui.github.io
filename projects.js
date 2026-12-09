@@ -1,4 +1,41 @@
 const projects = {
+  "apple-image-validation": {
+    "title": "Apple Image Validation Backend",
+    "dates": "Jan 2026 – May 2026",
+    "description": "Built under contract for Apple, this cloud-native computer-vision validation platform spans image ingestion, distributed model inference, backend aggregation, and a web review interface for large-scale ML datasets. A dependency-aware execution engine uses asynchronous workers and message-queue scheduling for concurrent processing, job-state tracking, retries, and failure isolation. Multi-model scoring evaluates blur, noise, content, and aesthetics, with configurable filtering and human-review queues.",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/Generative-AI-at-Berkeley/apple-sp26"
+      ]
+    ]
+  },
+  "deepmind-calendar-agent": {
+    "title": "Google DeepMind Calendar Agent",
+    "dates": "Sep 2025 – Mar 2026",
+    "description": "Built under contract for Google DeepMind, this Gemini-powered calendar agent adapts its autonomy from user trust signals. A Beta-Binomial estimator and Hybrid LinUCB controller use acceptance, edits, overrides, and uncertainty to move the agent along a constrained six-level autonomy ladder.",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/arham-siddiqui/deepmindtrustbandit"
+      ],
+      [
+        "Report",
+        "https://drive.google.com/file/d/1IaMvZWYHsVTkg4qxuARYHjinMlAsfYGb/view?usp=sharing"
+      ]
+    ]
+  },
+  "bair-llm-reliability": {
+    "title": "BAIR Research: LLM Reliability & Behavior",
+    "dates": "Sep 2026 – Present",
+    "description": "As an undergraduate researcher at Berkeley Artificial Intelligence Research (BAIR), I am developing Python evaluation pipelines to study LLM confidence, response consistency, and robustness across controlled prompt variations and repeated model runs. I also design systematic tests for error recovery and sycophancy, examining how models respond to conflicting user feedback to identify reliability issues and failure modes.",
+    "links": [
+      [
+        "BAIR",
+        "https://bair.berkeley.edu/"
+      ]
+    ]
+  },
   "silent-speech": {
     "title": "Multimodal Silent Speech Decoding & Mechanistic Interpretability",
     "dates": "Sep 2025 – Aug 2026",
@@ -33,32 +70,6 @@ const projects = {
       [
         "GitHub",
         "https://github.com/jshaha/Curriculearn-"
-      ]
-    ]
-  },
-  "apple-image-validation": {
-    "title": "Apple Image Validation Backend",
-    "dates": "Jan 2026 – May 2026",
-    "description": "Built under contract for Apple, this cloud-native computer-vision platform spans image ingestion, distributed model inference, backend aggregation, and a web review interface. Asynchronous workers, message-queue scheduling, and multi-model scoring support concurrent processing, retries, failure isolation, configurable filtering, and human review.",
-    "links": [
-      [
-        "GitHub",
-        "https://github.com/Generative-AI-at-Berkeley/apple-sp26"
-      ]
-    ]
-  },
-  "deepmind-calendar-agent": {
-    "title": "Google Gemini Calendar Agent",
-    "dates": "Sep 2025 – Mar 2026",
-    "description": "Built under contract for Google DeepMind, this Gemini-powered calendar agent adapts its autonomy from user trust signals. A Beta-Binomial estimator and Hybrid LinUCB controller use acceptance, edits, overrides, and uncertainty to move the agent along a constrained six-level autonomy ladder.",
-    "links": [
-      [
-        "GitHub",
-        "https://github.com/arham-siddiqui/deepmindtrustbandit"
-      ],
-      [
-        "Report",
-        "https://drive.google.com/file/d/1IaMvZWYHsVTkg4qxuARYHjinMlAsfYGb/view?usp=sharing"
       ]
     ]
   },
