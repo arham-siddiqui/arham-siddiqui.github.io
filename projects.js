@@ -1,4 +1,19 @@
 const projects = {
+  "agentic-network-ops": {
+    "title": "Agentic Network Ops",
+    "dates": "2026",
+    "description": "I built a Docker-based distributed-services lab for investigating infrastructure failures through measured telemetry. Python services, Prometheus, Grafana, and Toxiproxy support controlled CPU pressure, network latency, request timeouts, and worker outages. Read-only tools expose metrics, sanitized logs, and alerts, while a deterministic diagnostic baseline and labelled evaluation pipeline compare incident reports against separate ground truth. An interactive demo supports simulation, recorded runs, and a local live view.",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/arham-siddiqui/agentic-network-ops"
+      ],
+      [
+        "Demo",
+        "https://arham-siddiqui.github.io/agentic-network-ops/"
+      ]
+    ]
+  },
   "apple-image-validation": {
     "title": "Apple Image Validation Backend",
     "dates": "Jan 2026 – May 2026",
