@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00.300 --> 00:03.400
+We have two ultrasonic sensors connected to the brim of our hat and
+
+00:04.700 --> 00:08.500
+two vibration motors located near the user's temple inside the hat.
+
+00:08.600 --> 00:11.900
+These components are connected to our Arduino Uno,
+
+00:12.400 --> 00:14.800
+which is powered by a 9-volt battery.

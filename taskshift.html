@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="How training a vision model to recognize objects or to navigate changes what it represents, measured across eight paired seeds. Research by Arham Siddiqui." />
+    <title>TaskShift — Arham Siddiqui</title>
+    <script src="./theme.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./demos/demos.css" />
+    <script src="./demos/loader.js" defer></script>
+    <script src="./projects.js" defer></script>
+  </head>
+  <body>
+    <canvas class="shark-background" aria-hidden="true"></canvas>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+    <script src="./sharks.js" defer></script>
+    <script src="./navigation.js" defer></script>
+    <main class="page-stage">
+      <article class="content-column article-page">
+        <p class="back-link"><a href="./projects.html" data-return><span aria-hidden="true">←</span> All projects</a></p>
+        <header>
+          <h1>TaskShift</h1>
+          <p class="article-meta">Representation learning, Jun 2026</p>
+          <p class="article-question">Does a vision model learn to represent the same environment differently when trained to recognize objects versus navigate around them?</p>
+        </header>
+        <figure class="demo">
+          <div class="demo-host" data-demo="taskshift"><p class="demo-fallback">A movable room and the measured similarity results appear here when scripts are enabled.</p></div>
+        </figure>
+        <div class="article-notes">
+          <h2>Approach</h2>
+          <p>I trained two copies of DINOv2 ViT-S/14 on the same indoor frames from the AI2-THOR simulator. One predicts which objects and room it sees. The other predicts whether the path is clear, whether the goal is visible, and the best next action. I then compared their activations at matching blocks with CKA, a similarity score where 1.000 is an exact match, across eight paired random seeds.</p>
+          <h2>Finding</h2>
+          <p>When only the final block could train, its similarity between the two models fell from 1.000 to 0.945 (95% CI of the change: −0.063 to −0.047). The blocks before it were frozen, so they match by design. All of the shift is in the one block that could learn from its task.</p>
+          <h2>Scope</h2>
+          <p>TaskShift is a research codebase for measuring how the representations of pretrained vision models change under different objectives. Recognition against navigation is its current experiment.</p>
+        </div>
+        <p class="article-links">
+          <a href="https://github.com/arham-siddiqui/TaskShift" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/arham-siddiqui/TaskShift/blob/main/docs/results_report.md" target="_blank" rel="noreferrer">Results report</a>
+        </p>
+        <nav class="article-nav" aria-label="Other selected projects">
+          <a href="./silent-speech.html" rel="prev" aria-label="Previous: Multimodal Silent Speech Decoding"><span aria-hidden="true">←&nbsp;</span>Multimodal Silent Speech Decoding</a>
+          <a href="./persona-vectors.html" rel="next" aria-label="Next: Persona Vectors">Persona Vectors<span aria-hidden="true">&nbsp;→</span></a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

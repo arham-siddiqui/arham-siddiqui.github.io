@@ -143,6 +143,12 @@ p {
   background: var(--panel);
 }
 
+.projects-page,
+.article-page {
+  max-width: 944px;
+  padding: 80px 64px;
+}
+
 .projects-page {
   text-align: center;
 }
@@ -157,18 +163,175 @@ p {
   margin-top: 8px;
 }
 
+.selected-work,
+.archive {
+  text-align: left;
+}
+
+.section-title {
+  margin-top: 48px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--foreground);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Selected work: one row per project, with a figure from its demo in miniature. */
+.work-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 28px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.work-row:last-child {
+  border-bottom: 0;
+}
+
+.work-row h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.work-row h3 a {
+  text-decoration: none;
+}
+
+.work-row h3 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.work-row h3 a:hover {
+  opacity: 1;
+}
+
+.work-row:hover h3 a {
+  text-decoration: underline;
+}
+
+.work-row p {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.work-preview {
+  display: block;
+  width: 112px;
+  height: 80px;
+}
+
+.work-arrow {
+  width: 18px;
+  height: 12px;
+  fill: none;
+  stroke: var(--muted);
+  transition: transform 180ms ease, stroke 180ms ease;
+  /* Moving on hover lifts it above the row's link, which must still get the click. */
+  pointer-events: none;
+}
+
+.work-row:hover .work-arrow {
+  stroke: var(--foreground);
+  transform: translateX(4px);
+}
+
+/* A featured project's own page */
+.article-page h1 {
+  margin-top: 36px;
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.article-meta {
+  margin-top: 8px;
+}
+
+.article-question {
+  max-width: 34em;
+  margin-top: 20px;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.article-page .demo {
+  margin-top: 40px;
+}
+
+.article-notes {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 38em);
+  align-items: baseline;
+  gap: 28px 32px;
+  margin-top: 56px;
+}
+
+.article-notes h2 {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+.article-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 32px 0 0 136px;
+}
+
+.article-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 72px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.article-nav a {
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.article-nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.article-nav a:last-child {
+  text-align: right;
+}
+
+/* Content that replaces another page settles in; the panel behind it stays put. */
+main[data-swapped] > * > :not(dialog) {
+  animation: settle 200ms ease-out;
+}
+
+@keyframes settle {
+  from { opacity: 0; }
+}
+
 .project-list {
   width: 100%;
-  margin-top: 32px;
 }
 
 .project-row {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11em 7em;
+  gap: 0 20px;
   width: 100%;
-  min-width: 300px;
-  align-items: center;
-  padding: 16px;
+  align-items: baseline;
+  padding: 9px 0;
   border-bottom: 1px solid var(--line);
   text-align: left;
   transition: background-color 180ms ease;
@@ -198,25 +361,31 @@ p {
 
 .project-row-title {
   display: block;
-  margin-bottom: 4px;
-  font-size: 1.25rem;
-  font-weight: 400;
   line-height: 1.4;
+}
+
+.project-row-date {
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
 .project-row-meta {
   display: block;
-  color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.45;
+}
+
+/* Each description runs under its own row's date and link, on one line. */
+@media (min-width: 900px) {
+  .project-row-meta {
+    width: max-content;
+  }
 }
 
 .project-quick-link {
   position: relative;
   z-index: 1;
-  flex: none;
-  align-self: flex-end;
-  margin-left: 10px;
+  justify-self: end;
   font-size: 0.875rem;
   line-height: 1.45;
   white-space: nowrap;
@@ -264,12 +433,16 @@ html:has(.project-dialog[open]) {
   cursor: pointer;
   font: inherit;
   font-size: 1.5rem;
-  font-weight: 700;
   line-height: 1;
 }
 
 .project-modal-close:hover {
   opacity: 0.7;
+}
+
+/* The title takes focus when a dialog opens, but it isn't a control. */
+#project-dialog-title {
+  outline: none;
 }
 
 .project-modal-content h2 {
@@ -280,13 +453,15 @@ html:has(.project-dialog[open]) {
 
 .project-modal-meta {
   margin-top: 8px;
-  color: var(--muted);
-  font-size: 0.875rem;
 }
 
 .project-modal-description,
 .project-modal-links {
   margin-top: 16px;
+}
+
+.project-modal-description {
+  white-space: pre-line;
 }
 
 .project-modal-links {
@@ -343,8 +518,76 @@ html:has(.project-dialog[open]) {
     padding: 20px;
   }
 
+  .projects-page,
+  .article-page {
+    padding: 48px 20px;
+  }
+
+  .section-title {
+    margin-top: 40px;
+  }
+
+  .work-row {
+    grid-template-columns: 100px minmax(0, 1fr) 14px;
+    gap: 16px;
+  }
+
+  .work-preview {
+    width: 100px;
+    height: 72px;
+  }
+
+  .work-arrow {
+    width: 14px;
+  }
+
+  .article-page h1 {
+    margin-top: 28px;
+    font-size: 1.875rem;
+  }
+
+  .article-question {
+    margin-top: 16px;
+  }
+
+  .article-page .demo {
+    margin-top: 28px;
+  }
+
+  .article-notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    margin-top: 36px;
+  }
+
+  .article-notes p {
+    margin-bottom: 20px;
+  }
+
+  .article-links {
+    margin: 8px 0 0;
+  }
+
+  .article-nav {
+    margin-top: 48px;
+  }
+
+  /* Scroll with the page, so the button never covers a figure. */
+  body:has(.page-stage) .theme-toggle {
+    position: absolute;
+  }
+
   .project-row {
-    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px 0;
+  }
+
+  .project-trigger {
+    grid-column: 1 / -1;
+  }
+
+  .project-row-date {
+    margin-top: 2px;
   }
 
   .project-modal-content {
@@ -356,19 +599,16 @@ html:has(.project-dialog[open]) {
   .home-stage {
     padding: 56px 16px 24px;
   }
-
-  .project-row {
-    align-items: flex-start;
-  }
-
-  .project-quick-link {
-    align-self: flex-start;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-row {
+  .project-row,
+  .work-arrow {
     transition: none;
+  }
+
+  main[data-swapped] > * > :not(dialog) {
+    animation: none;
   }
 }
 

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Decoding speech from lips, radar and laser signals without a microphone, with recordings from a held-out speaker. Research by Arham Siddiqui." />
+    <title>Multimodal Silent Speech Decoding — Arham Siddiqui</title>
+    <script src="./theme.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./demos/demos.css" />
+    <script src="./demos/loader.js" defer></script>
+    <script src="./projects.js" defer></script>
+  </head>
+  <body>
+    <canvas class="shark-background" aria-hidden="true"></canvas>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+    <script src="./sharks.js" defer></script>
+    <script src="./navigation.js" defer></script>
+    <main class="page-stage">
+      <article class="content-column article-page">
+        <p class="back-link"><a href="./projects.html" data-return><span aria-hidden="true">←</span> All projects</a></p>
+        <header>
+          <h1>Multimodal Silent Speech Decoding</h1>
+          <p class="article-meta">Multimodal learning, Sep 2025 – Aug 2026</p>
+          <p class="article-question">Can we decode what someone is saying without using a microphone at inference time?</p>
+        </header>
+        <figure class="demo">
+          <div class="demo-host" data-demo="silent-speech"><p class="demo-fallback">Synchronized lip, radar and laser recordings appear here when scripts are enabled.</p></div>
+        </figure>
+        <div class="article-notes">
+          <h2>Approach</h2>
+          <p>Each sensor has its own encoder that turns a recording into a 128-number embedding. An embedding is matched to the nearest class average, and the sensors then vote, weighted by how well each did on validation speakers. Every test speaker is new to both the classifier and the encoders. There are 30 classes: 5 vowels, 15 words and 10 sentences.</p>
+          <h2>Finding</h2>
+          <p>Fusing four sensors reached 63.9% (SD 6.8 across five folds) on speakers the system had never seen. Guessing scores 3.3%, the thin line on each bar. Lip landmarks alone reached 60.9%, so most of the signal is visible on the lips and the contactless sensors add a little more.</p>
+          <h2>Scope</h2>
+          <p>The full framework also covers mouth video. It uses contrastive and domain-adversarial training, and includes an interpretability pipeline built on HuBERT and Wav2Vec2. The 63.9% comes from five-fold cross-validation. It replaces an earlier 78.3% from a single fixed split, which was a less strict test.</p>
+          <h2>Data</h2>
+          <p>The recordings come from <a href="https://doi.org/10.6084/m9.figshare.c.6942846.v1" target="_blank" rel="noreferrer">RVTALL</a> (Ge et al., 2023, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>), cropped, downsampled and smoothed for display. Each is one take from a held-out speaker, and the guesses average that speaker’s repeated takes. People in the dataset talk aloud, but the decoder never receives audio. The radar strips show frequency over time, ±15 Hz for UWB and 0 to 250 Hz for mmWave.</p>
+        </div>
+        <p class="article-links">
+          <a href="https://github.com/arham-siddiqui/silent-speech-interpretability" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/arham-siddiqui/silent-speech-interpretability/blob/main/reports/final_project_report.md" target="_blank" rel="noreferrer">Research report</a>
+          <a href="https://drive.google.com/file/d/1xHhZNLfurAyho5anMl13Zp7aPgUI7awr/view?usp=sharing" target="_blank" rel="noreferrer">Poster (earlier results)</a>
+        </p>
+        <nav class="article-nav" aria-label="Other selected projects">
+          <a href="./persona-vectors.html" rel="prev" aria-label="Previous: Persona Vectors"><span aria-hidden="true">←&nbsp;</span>Persona Vectors</a>
+          <a href="./taskshift.html" rel="next" aria-label="Next: TaskShift">TaskShift<span aria-hidden="true">&nbsp;→</span></a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Steering a small language model toward and away from sycophancy, with recorded responses at nine strengths. A replication and extension by Arham Siddiqui." />
+    <title>Persona Vectors — Arham Siddiqui</title>
+    <script src="./theme.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./demos/demos.css" />
+    <script src="./demos/loader.js" defer></script>
+    <script src="./projects.js" defer></script>
+  </head>
+  <body>
+    <canvas class="shark-background" aria-hidden="true"></canvas>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+    <script src="./sharks.js" defer></script>
+    <script src="./navigation.js" defer></script>
+    <main class="page-stage">
+      <article class="content-column article-page">
+        <p class="back-link"><a href="./projects.html" data-return><span aria-hidden="true">←</span> All projects</a></p>
+        <header>
+          <h1>Persona Vectors</h1>
+          <p class="article-meta">Mechanistic interpretability, 2026</p>
+          <p class="article-question">Can we change how readily a language model agrees with someone by modifying a single direction in its internal activations?</p>
+        </header>
+        <figure class="demo">
+          <div class="demo-host" data-demo="persona-vectors"><p class="demo-fallback">Recorded model responses at nine steering strengths appear here when scripts are enabled.</p></div>
+        </figure>
+        <div class="article-notes">
+          <h2>Approach</h2>
+          <p>I replicated the sycophancy experiment from <a href="https://arxiv.org/abs/2507.21509" target="_blank" rel="noreferrer">Persona Vectors</a> (Chen et al., 2025) on a 1.5B-parameter model. The vector <i>v</i> is the average difference between layer 12 activations when the model is told to flatter and when it is told to be honest. I add a multiple of it to the model’s own activations, <i>h</i><sub>12</sub>, at every generated token. Layer and strength were chosen on separate validation questions.</p>
+          <h2>Finding</h2>
+          <p>At +2, the mean sycophancy score over 20 held-out prompts rose from 4.58 to 19.25 out of 100. At −2, it fell to 1.67. A random direction of the same length only reached 5.58 at +2. The vertical bars on the chart are 95% confidence intervals.</p>
+          <h2>Extensions</h2>
+          <p>I also extended the replication to data efficiency and cross-domain transfer: how few contrasting examples the vector needs, and whether a vector learned from factual questions carries over to code and subjective feedback.</p>
+          <h2>Demo</h2>
+          <p>Every response is a recorded output from Qwen2.5-1.5B-Instruct, scored by a separate language model. I picked the first four prompts because their scores move. The last one scores 0 at every strength.</p>
+        </div>
+        <p class="article-links">
+          <a href="https://github.com/arham-siddiqui/persona-vectors-decal" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://arxiv.org/abs/2507.21509" target="_blank" rel="noreferrer">Original paper</a>
+        </p>
+        <nav class="article-nav" aria-label="Other selected projects">
+          <a href="./taskshift.html" rel="prev" aria-label="Previous: TaskShift"><span aria-hidden="true">←&nbsp;</span>TaskShift</a>
+          <a href="./silent-speech.html" rel="next" aria-label="Next: Multimodal Silent Speech Decoding">Multimodal Silent Speech Decoding<span aria-hidden="true">&nbsp;→</span></a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>
