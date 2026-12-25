@@ -90,5 +90,4 @@ means it was made for the page and supports no research claim.
 
 ## Numbers in the other descriptions
 
-- Audio, phishing, casting and rodent studies: the paper linked in each dialog.
-  The rodent profiles were generated for the study, not observed.
+- Audio study: the paper linked in its dialog.

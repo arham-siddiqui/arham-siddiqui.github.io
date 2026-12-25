@@ -113,61 +113,6 @@ const projects = {
     "dates": "Mar 2021 – Jun 2025",
     "description": "I founded a citywide, student-led group that ran coding clubs, workshops and hackathons for beginners. We taught Python, Java and computational thinking through hands-on lessons, and reached more than 1,500 students.",
     "links": []
-  },
-  "bwsi-assistive-navigation": {
-    "title": "Assistive Navigation Systems",
-    "dates": "Feb 2024 – Aug 2024",
-    "description": "StreetSmart is a prototype for pedestrians with visual impairments, built at the MIT Beaver Works Summer Institute. Give it a photo or an audio clip and it recognizes a street sign or a hazard, such as a siren or construction noise, then says what it found out loud. It runs as a Streamlit app.",
-    "links": [
-      [
-        "GitHub",
-        "https://github.com/arham-siddiqui/BWSICapstone"
-      ]
-    ]
-  },
-  "medical-testing": {
-    "title": "Reactionary Effects of Medical Testing on Rodents",
-    "dates": "2023",
-    "description": "A comparative study of whether a classifier can match a rodent’s reactions after an injection to the drug most likely behind them. With two co-authors, I generated synthetic profiles with 13 features, such as heart rate and white blood cell count, covering the 72 hours after an injection, then compared support vector and nearest-neighbor classifiers on them. Nearest neighbors did much better. Because the data were simulated, the result says nothing yet about real animals.",
-    "links": [
-      [
-        "Paper",
-        "https://drive.google.com/file/d/11fWXFii5x58CW5lnXpjaRmcB6PSN2_9P/view?usp=sharing"
-      ]
-    ]
-  },
-  "csiro-climate-tech": {
-    "title": "USA-Australia Climate Technology MOU",
-    "dates": "Jul 2023",
-    "description": "Research for a climate technology agreement between the United States and Australia. I looked at where machine learning could help with running power grids, measuring emissions, assessing ESG risk and shaping AI policy, and wrote it up for policy readers rather than engineers.",
-    "links": [
-      [
-        "MOU Document",
-        "https://drive.google.com/file/d/1_jiD-_7O4Z4gR_ssvHjP_t0hHEDm2tTn/view?usp=sharing"
-      ]
-    ]
-  },
-  "phishing-risk": {
-    "title": "Phishing Risk Classification",
-    "dates": "2022",
-    "description": "A comparison of classifiers that flag phishing sites from features such as the shape of a URL or the age of a domain. On a public UCI dataset of 11,055 sites with 30 features each, a tuned random forest reached 97.1% accuracy, just ahead of an ensemble at 96.7% and nearest neighbors at 95.8%.",
-    "links": [
-      [
-        "Paper",
-        "https://drive.google.com/file/d/16oNMado2GaJaP75GkoUNIX9YOVOqHVdo/view?usp=sharing"
-      ]
-    ]
-  },
-  "casting-defect": {
-    "title": "Casting Defect Detection",
-    "dates": "2022",
-    "description": "A study of whether a model can inspect metal castings for defects from photographs. I trained logistic regression, a random forest and two small convolutional networks on 7,348 public images. The random forest came out ahead, with an AUC of 98.2% against 89.1% for logistic regression.",
-    "links": [
-      [
-        "Paper",
-        "https://drive.google.com/file/d/1WbAatQpwBvLNHQ37LbNRM69TbPMvFCpf/view?usp=sharing"
-      ]
-    ]
   }
 };
 

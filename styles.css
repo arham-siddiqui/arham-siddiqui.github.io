@@ -146,7 +146,7 @@ p {
 .projects-page,
 .article-page {
   max-width: 944px;
-  padding: 80px 64px;
+  padding: 40px 64px 80px;
 }
 
 .projects-page {
@@ -239,6 +239,10 @@ p {
 }
 
 /* A featured project's own page */
+.back-link a {
+  text-decoration: none;
+}
+
 .article-page h1 {
   margin-top: 36px;
   font-size: 2.5rem;
@@ -294,11 +298,6 @@ p {
 .article-nav a {
   line-height: 1.4;
   text-decoration: none;
-}
-
-.article-nav a:hover {
-  opacity: 1;
-  text-decoration: underline;
 }
 
 .article-nav a:last-child {
@@ -515,7 +514,7 @@ html:has(.project-dialog[open]) {
 
   .projects-page,
   .article-page {
-    padding: 48px 20px;
+    padding: 28px 20px 48px;
   }
 
   .section-title {
