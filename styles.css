@@ -186,6 +186,7 @@ p {
   gap: 28px;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
+  transition: background-color 180ms ease;
 }
 
 .work-row:last-child {
@@ -213,10 +214,6 @@ p {
   opacity: 1;
 }
 
-.work-row:hover h3 a {
-  text-decoration: underline;
-}
-
 .work-row p {
   margin-top: 2px;
   font-size: 0.875rem;
@@ -234,14 +231,11 @@ p {
   height: 12px;
   fill: none;
   stroke: var(--muted);
-  transition: transform 180ms ease, stroke 180ms ease;
-  /* Moving on hover lifts it above the row's link, which must still get the click. */
-  pointer-events: none;
+  transition: stroke 180ms ease;
 }
 
 .work-row:hover .work-arrow {
   stroke: var(--foreground);
-  transform: translateX(4px);
 }
 
 /* A featured project's own page */
@@ -337,6 +331,7 @@ main[data-swapped] > * > :not(dialog) {
   transition: background-color 180ms ease;
 }
 
+.work-row:hover,
 .project-row:hover {
   background: var(--hover);
 }
@@ -602,6 +597,7 @@ html:has(.project-dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .work-row,
   .project-row,
   .work-arrow {
     transition: none;
